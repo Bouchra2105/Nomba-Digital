@@ -13,6 +13,21 @@
   <link rel="canonical" href="https://nombadigital.vercel.app/">
   <meta name="theme-color" content="#0B1437">
   <meta name="google-site-verification" content="fTuIH7V0Db82uOCzocOVXhfBRA1lOC067PK9Ovw1S6U">
+
+  <meta property="og:image" content="https://nombadigital.vercel.app/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NOMBA DIGITAL — Agence Web & Solutions Digitales au Bénin">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOMBA DIGITAL — Agence Web & Solutions Digitales au Bénin">
+  <meta name="twitter:description" content="Création de sites vitrines professionnels, boutiques e-commerce WhatsApp et applications sur-mesure au Bénin.">
+  <meta name="twitter:image" content="https://nombadigital.vercel.app/assets/og-preview.jpg">
+
+  <script>
+    if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      window.location.href = window.location.href.replace('http:', 'https:');
+    }
+  </script>
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
   <!-- Favicon SVG -->
@@ -2664,6 +2679,120 @@
       }
     }
 
+  
+    /* ==========================================================================
+       ACCESSIBILITY & CONTRAST ENHANCEMENTS
+       ========================================================================== */
+    .channel-label, .option-desc, .project-features li, .summary-item > :first-child {
+      color: #94A3B8; /* Higher contrast muted text */
+    }
+    [data-theme="light"] .channel-label,
+    [data-theme="light"] .option-desc,
+    [data-theme="light"] .summary-item > :first-child {
+      color: #475569; /* Darker slate for light theme */
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+      outline: 2px solid var(--brand-secondary) !important;
+      outline-offset: 2px;
+    }
+
+    /* Anti-spam honeypot (hidden from human visitors) */
+    .hp-field {
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 0;
+      width: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Cookie consent banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: slideUpCookie 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cookie-banner.show {
+      display: flex;
+    }
+    @keyframes slideUpCookie {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .cookie-banner h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cookie-banner p {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-body);
+      margin: 0;
+    }
+    .cookie-banner-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-cookie-accept {
+      flex: 1;
+      padding: 9px 16px;
+      background: var(--brand-primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-cookie-accept:hover {
+      background: var(--brand-primary-hover);
+    }
+    .btn-cookie-refuse {
+      padding: 9px 14px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-body);
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-cookie-refuse:hover {
+      background: var(--bg-card-alt);
+      color: var(--text-heading);
+    }
+    @media (max-width: 640px) {
+      .cookie-banner {
+        left: 14px;
+        right: 14px;
+        bottom: 74px; /* avoid fab overlap */
+        max-width: none;
+        padding: 16px 18px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2678,8 +2807,8 @@
   <header class="site-header">
     <div class="nav-wrapper">
       <a href="#accueil" class="brand-logo" aria-label="Accueil NOMBA DIGITAL">
-        <img src="assets/logo-horizontal.png" alt="NOMBA DIGITAL" class="brand-logo-img logo-theme-dark" height="42">
-        <img src="assets/logo-horizontal-light.png" alt="NOMBA DIGITAL" class="brand-logo-img logo-theme-light" height="42">
+        <img src="assets/logo-horizontal.png" alt="Logo officiel NOMBA DIGITAL - Agence web et solutions digitales au Bénin (Thème sombre)" class="brand-logo-img logo-theme-dark" height="42">
+        <img src="assets/logo-horizontal-light.png" alt="Logo officiel NOMBA DIGITAL - Agence web et solutions digitales au Bénin (Thème clair)" class="brand-logo-img logo-theme-light" height="42">
       </a>
 
       <!-- Desktop Navigation Links -->
@@ -3493,7 +3622,7 @@
         <div class="founder-card">
           <div class="founder-media">
             <div class="founder-avatar-wrap" style="overflow:hidden; padding:0; background:#000; border: 4px solid var(--border-glow);">
-              <img src="assets/logo.jpg" alt="NOMBA DIGITAL Insignia" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);">
+              <img src="assets/logo.jpg" alt="NOMBA Al’Bouchra, Fondateur et Lead Développeur de l'agence NOMBA DIGITAL" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08);">
               <div class="online-indicator" title="Disponible pour vos projets"></div>
             </div>
             </div>
@@ -3706,6 +3835,11 @@
 
             <form id="contactForm" novalidate>
               <div class="form-grid">
+                <!-- Anti-spam Honeypot -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="c_website_url">Website URL (ne pas remplir)</label>
+                  <input type="text" id="c_website_url" name="website_url" tabindex="-1" autocomplete="off">
+                </div>
                 
                 <div class="form-group">
                   <label for="c_nom">Nom complet *</label>
@@ -3779,8 +3913,8 @@
         <!-- Brand Col -->
         <div class="footer-brand">
           <a href="#accueil" class="brand-logo" style="margin-bottom: 6px;">
-            <img src="assets/logo-horizontal.png" alt="NOMBA DIGITAL" class="brand-logo-img logo-theme-dark" height="48">
-            <img src="assets/logo-horizontal-light.png" alt="NOMBA DIGITAL" class="brand-logo-img logo-theme-light" height="48">
+            <img src="assets/logo-horizontal.png" alt="NOMBA DIGITAL - Création de sites internet et boutiques e-commerce à Cotonou" class="brand-logo-img logo-theme-dark" height="48">
+            <img src="assets/logo-horizontal-light.png" alt="NOMBA DIGITAL - Agence digitale de référence au Bénin" class="brand-logo-img logo-theme-light" height="48">
           </a>
           <p>
             Votre partenaire d'excellence au Bénin pour la création de sites web performants, boutiques e-commerce WhatsApp et solutions numériques sur-mesure.
@@ -4056,6 +4190,7 @@
         typeCards.forEach(c => c.classList.remove("selected"));
         card.classList.add("selected");
         updateSimulation();
+    saveSimulatorState();
       });
     });
 
@@ -4159,7 +4294,112 @@
     /* ==========================================================================
        CONTACT FORM SUBMISSION
        ========================================================================== */
+    
+    /* ==========================================================================
+       PRIVACY-FRIENDLY LOCAL ANALYTICS & CTA TRACKING
+       ========================================================================== */
+    function trackEvent(category, action, label = "") {
+      try {
+        const events = JSON.parse(localStorage.getItem("nomba_analytics") || "[]");
+        events.push({
+          time: new Date().toISOString(),
+          category,
+          action,
+          label,
+          page: window.location.pathname
+        });
+        if (events.length > 50) events.shift();
+        localStorage.setItem("nomba_analytics", JSON.stringify(events));
+      } catch (e) {}
+    }
+
+    // Track button CTA clicks
+    document.querySelectorAll(".btn, .fab-whatsapp, .filter-btn").forEach(el => {
+      el.addEventListener("click", () => {
+        const txt = el.textContent.trim().slice(0, 40) || el.getAttribute("aria-label") || "CTA";
+        trackEvent("CTA_Click", txt);
+      });
+    });
+
+    /* ==========================================================================
+       COOKIE CONSENT MANAGEMENT
+       ========================================================================== */
+    const cookieBanner = document.getElementById("cookieBanner");
+    const btnAcceptCookies = document.getElementById("btnAcceptCookies");
+    const btnRefuseCookies = document.getElementById("btnRefuseCookies");
+
+    const cookiePref = localStorage.getItem("nomba_cookie_consent");
+    if (!cookiePref) {
+      setTimeout(() => {
+        if (cookieBanner) cookieBanner.classList.add("show");
+      }, 1200);
+    }
+
+    if (btnAcceptCookies) {
+      btnAcceptCookies.addEventListener("click", () => {
+        localStorage.setItem("nomba_cookie_consent", "accepted");
+        if (cookieBanner) cookieBanner.classList.remove("show");
+        showToast("✓ Préférences enregistrées. Merci !");
+        trackEvent("Consent", "Accepted");
+      });
+    }
+
+    if (btnRefuseCookies) {
+      btnRefuseCookies.addEventListener("click", () => {
+        localStorage.setItem("nomba_cookie_consent", "refused");
+        if (cookieBanner) cookieBanner.classList.remove("show");
+        showToast("Cookies refusés. Seules les fonctions essentielles restent actives.");
+        trackEvent("Consent", "Refused");
+      });
+    }
+
+    /* ==========================================================================
+       AUTO-BACKUP / SAUVEGARDE AUTOMATIQUE DU SIMULATEUR
+       ========================================================================== */
+    const SIM_STORAGE_KEY = "nomba_sim_state_backup";
+
+    function saveSimulatorState() {
+      try {
+        const backupData = {
+          typeKey: simState.typeKey,
+          speed: document.querySelector(".delay-card.selected")?.dataset.speed || "standard",
+          options: Array.from(optionCheckboxes).filter(cb => cb.checked).map(cb => cb.value)
+        };
+        localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(backupData));
+      } catch (e) {}
+    }
+
+    function restoreSimulatorState() {
+      try {
+        const saved = localStorage.getItem(SIM_STORAGE_KEY);
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (data.typeKey) {
+          projectTypeCards.forEach(c => {
+            c.classList.toggle("selected", c.dataset.type === data.typeKey);
+          });
+        }
+        if (Array.isArray(data.options)) {
+          optionCheckboxes.forEach(cb => {
+            cb.checked = data.options.includes(cb.value);
+            const parent = cb.closest(".option-item");
+            if (parent) parent.classList.toggle("selected", cb.checked);
+          });
+        }
+        if (data.speed) {
+          delayCards.forEach(d => {
+            d.classList.toggle("selected", d.dataset.speed === data.speed);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // Call restore before initial update
+    restoreSimulatorState();
+
     const contactForm = document.getElementById("contactForm");
+    const formLoadedAt = Date.now();
+
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!contactForm.checkValidity()) {
@@ -4201,7 +4441,7 @@
         <h2 style="font-size:1.6rem; margin-bottom:14px; color:var(--text-heading);">Mentions Légales</h2>
         <h3 style="font-size:1.15rem; margin-top:20px; color:var(--text-heading);">1. Éditeur de la Plateforme</h3>
         <p>Le site est édité par <strong>NOMBA DIGITAL</strong>, agence web et solutions numériques fondée par <strong>NOMBA Al’Bouchra</strong>, entrepreneur et développeur au Bénin.</p>
-        <p><strong>Contact électronique :</strong> <a href="mailto:${EMAIL_ADDR}">${EMAIL_ADDR}</a><br>
+        <p><strong>Contact électronique :</strong> <a href="mailto:nombaalbouchra71@gmail.com">${EMAIL_ADDR}</a><br>
         <strong>Téléphone & WhatsApp :</strong> +229 01 61 63 14 31</p>
 
         <h3 style="font-size:1.15rem; margin-top:20px; color:var(--text-heading);">2. Hébergement</h3>
@@ -4259,5 +4499,16 @@
       }
     });
   </script>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentement aux cookies">
+    <h4>🍪 Respect de votre vie privée</h4>
+    <p>Nous utilisons des cookies strictement nécessaires au bon fonctionnement de la plateforme et à l'analyse anonyme des visites pour améliorer votre expérience. Aucun cookie publicitaire n'est déposé.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn-cookie-accept" id="btnAcceptCookies">Accepter</button>
+      <button class="btn-cookie-refuse" id="btnRefuseCookies">Refuser</button>
+    </div>
+  </div>
+
 </body>
 </html>
