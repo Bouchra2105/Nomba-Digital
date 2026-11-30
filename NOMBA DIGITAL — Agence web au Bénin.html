@@ -2112,26 +2112,24 @@
         align-items: flex-start;
         gap: 10px;
       }
-      /* Portfolio filtres scrollables */
+      /* Portfolio filtres responsives (multi-lignes sur mobile, rien de coupe) */
+      .portfolio-filters-wrap {
+        width: 100%;
+      }
       .portfolio-filters {
         display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        justify-content: flex-start;
-        padding: 4px 0px 14px 0px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 4px 0 12px 0;
         margin-bottom: 20px;
         gap: 8px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        /* Fade sur la droite via mask */
-        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
-        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        -webkit-mask-image: none;
+        mask-image: none;
       }
-      .portfolio-filters::-webkit-scrollbar { display: none; }
       .filter-btn {
         flex-shrink: 0;
-        padding: 9px 18px;
-        font-size: 0.87rem;
+        padding: 8px 14px;
+        font-size: 0.82rem;
         white-space: nowrap;
       }
       .project-card { border-radius: var(--radius-md); }
@@ -2272,24 +2270,28 @@
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        padding: 13px 18px !important;
-        font-size: 0.92rem !important;
-        line-height: 1.35 !important;
+        padding: 13px 16px !important;
         white-space: normal !important;
         text-align: center !important;
         gap: 8px !important;
         border-radius: var(--radius-full) !important;
+        overflow: hidden !important;
       }
       #realisations .btn-lg span,
       #realisations div[style*="text-align:center"] .btn span {
         white-space: normal !important;
         word-break: break-word !important;
         text-align: center !important;
-        flex: 1;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        font-size: 0.9rem !important;
+        line-height: 1.3 !important;
       }
       #realisations .btn-lg svg,
       #realisations div[style*="text-align:center"] .btn svg {
         flex-shrink: 0 !important;
+        width: 16px !important;
+        height: 16px !important;
       }
 
       /* ========================================
@@ -2894,7 +2896,7 @@
             </h1>
 
             <p class="hero-lead">
-              Sites vitrines percutants, boutiques e-commerce connectées à WhatsApp & Mobile Money, et chatbots IA conçus pour <strong>attirer des prospects qualifiés et maximiser vos ventes</strong> au Bénin comme à l'international.
+              Sites vitrines percutants, boutiques e-commerce connectées à WhatsApp & Mobile Money, et chatbots IA conçus pour <strong>attirer des prospects qualifiés et maximiser vos ventes</strong> au Bénin comme à l'international. <strong style="color:var(--brand-cyan);">Dès 80 000 FCFA.</strong>
             </p>
 
             <div class="hero-actions">
@@ -3234,10 +3236,15 @@
             </div>
 
             <div class="project-types-grid">
-              <div class="project-type-card selected" data-type="vitrine" data-base="250000" data-delay="12">
-                <span class="pt-name">🌐 Site Vitrine Pro</span>
-                <span class="pt-desc">Idéal pour artisans, commerces, cabinets et PME.</span>
-                <span class="pt-price">Dès 250 000 FCFA</span>
+              <div class="project-type-card selected" data-type="express" data-base="80000" data-delay="7">
+                <span class="pt-name">⚡ Vitrine One-Page Express</span>
+                <span class="pt-desc">Idéal pour artisans, boutiques de quartier, freelances et TPE. Page unique mobile-first prête en 5–7 jours.</span>
+                <span class="pt-price">Dès 80 000 FCFA</span>
+              </div>
+              <div class="project-type-card" data-type="vitrine" data-base="180000" data-delay="12">
+                <span class="pt-name">🌐 Site Vitrine Multi-pages Pro</span>
+                <span class="pt-desc">Idéal pour commerces, cabinets et PME. 3 à 5 pages avec SEO local inclus.</span>
+                <span class="pt-price">Dès 180 000 FCFA</span>
               </div>
               <div class="project-type-card" data-type="ecommerce" data-base="450000" data-delay="18">
                 <span class="pt-name">🛒 Boutique E-commerce</span>
@@ -3688,7 +3695,8 @@
               <div class="faq-answer-inner">
                 Sur le marché béninois, un travail d'agence sérieux et clé en main respecte des standards stricts (conformité mobile, nom de domaine officiel .bj ou .com, hébergement sécurisé SSL, paiements Mobile Money MTN MoMo & Moov Money, référencement Google SEO).<br><br>
                 Nos tarifs réels sont transparents :<br>
-                • <strong>Site Vitrine Professionnel</strong> : dès <strong>250 000 FCFA</strong> (moyenne de 250 000 à 450 000 FCFA selon le contenu et les fonctionnalités).<br>
+                • <strong>Site One-Page Express</strong> : dès <strong>80 000 FCFA</strong> (page unique mobile-first, idéale pour TPE et artisans, livrée en 5 à 7 jours).<br>
+                  • <strong>Site Vitrine Multi-pages Pro</strong> : dès <strong>180 000 FCFA</strong> (3 à 5 pages, SEO local inclus, livrée en 10 à 14 jours).<br>
                 • <strong>Boutique E-commerce</strong> : dès <strong>450 000 FCFA</strong> (avec catalogue, commande WhatsApp et passerelles de paiement locales).<br>
                 • <strong>Chatbot IA & Automatisation</strong> : dès <strong>200 000 FCFA</strong>.<br>
                 • <strong>Application Métier & Outil de Gestion (SCMS)</strong> : dès <strong>750 000 FCFA</strong>.<br><br>
@@ -4121,10 +4129,10 @@
     const delayCards = document.querySelectorAll(".delay-card");
 
     let simState = {
-      typeName: "Site Vitrine Pro",
-      typeKey: "vitrine",
-      basePrice: 250000,
-      baseDays: 12,
+      typeName: "Vitrine One-Page Express",
+      typeKey: "express",
+      basePrice: 80000,
+      baseDays: 7,
       optionsTotal: 155000,
       optionsList: [
         "Passerelle Paiement Mobile Money & Cartes",
