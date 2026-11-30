@@ -1010,6 +1010,135 @@
     /* ==========================================================================
        INTERACTIVE DEVIS & COST ESTIMATOR (EXCLUSIVE UX TECHNOLOGY)
        ========================================================================== */
+    /* ==========================================================================
+       PACKS & TARIFS SECTION
+       ========================================================================== */
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .pack-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pack-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-primary);
+    }
+    .pack-card.featured {
+      border: 2px solid var(--brand-primary);
+      box-shadow: 0 20px 45px rgba(67, 24, 255, 0.14);
+    }
+    .pack-badge-top {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-cyan));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+    .pack-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pack-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin: 0;
+    }
+    .pack-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .pack-price-box {
+      padding: 14px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .pack-price-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .pack-price-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .pack-price-meta {
+      font-size: 0.8rem;
+      color: var(--brand-cyan);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .pack-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .pack-features li {
+      font-size: 0.86rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .pack-features li::before {
+      content: "✓";
+      color: #01B574;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pack-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 1100px) {
+      .packs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .packs-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .pack-card {
+        padding: 24px 18px;
+      }
+    }
     .simulator-section {
       background: var(--bg-card-alt);
       border-top: 1px solid var(--border-color);
@@ -2817,7 +2946,7 @@
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="#accueil" class="active">Accueil</a>
         <a href="#services">Services</a>
-        <a href="#simulateur">Simulateur</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#realisations">Réalisations</a>
         <a href="#avantages">Pourquoi Nous</a>
         <a href="#fondateur">Fondateur</a>
@@ -2845,7 +2974,7 @@
           </svg>
         </button>
 
-        <a href="#simulateur" class="btn btn-primary btn-sm">
+        <a href="#tarifs" class="btn btn-primary btn-sm">
           <span>Estimer mon devis</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -2862,14 +2991,14 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#accueil" class="mobile-link">Accueil <span>→</span></a>
       <a href="#services" class="mobile-link">Services <span>→</span></a>
-      <a href="#simulateur" class="mobile-link">Simulateur de Devis <span>→</span></a>
+      <a href="#tarifs" class="mobile-link">Packs &amp; Tarifs <span>→</span></a>
       <a href="#realisations" class="mobile-link">Réalisations <span>→</span></a>
       <a href="#avantages" class="mobile-link">Pourquoi NOMBA DIGITAL <span>→</span></a>
       <a href="#fondateur" class="mobile-link">À propos du Fondateur <span>→</span></a>
       <a href="#faq" class="mobile-link">FAQ <span>→</span></a>
       <a href="#contact" class="mobile-link">Contact <span>→</span></a>
       <div style="display:flex; gap:10px; margin-top:8px;">
-        <a href="#simulateur" class="btn btn-primary" style="flex:1;">Demander un devis</a>
+        <a href="#tarifs" class="btn btn-primary" style="flex:1;">Demander un devis</a>
         <a href="https://wa.me/2290161631431" target="_blank" class="btn btn-whatsapp" style="flex:1;">WhatsApp</a>
       </div>
     </div>
@@ -2900,8 +3029,8 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#simulateur" class="btn btn-primary btn-lg">
-                <span>Calculer mon devis en 1 min</span>
+              <a href="#tarifs" class="btn btn-primary btn-lg">
+                <span>Voir nos packs dès 80 000 FCFA</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
               <a href="https://wa.me/2290161631431?text=Bonjour%20NOMBA%20DIGITAL%2C%20je%20souhaite%20discuter%20d%27un%20projet%20web" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
@@ -3100,7 +3229,7 @@
               Une image prestigieuse qui inspire confiance dès les 3 premières secondes.
             </div>
             <div class="service-action">
-              <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('vitrine')">Estimer ce service →</a>
+              <a href="#tarifs" class="btn btn-secondary btn-sm">Estimer ce service →</a>
             </div>
           </article>
 
@@ -3121,7 +3250,7 @@
               Multipliez vos ventes sans friction, même lorsque vous dormez.
             </div>
             <div class="service-action">
-              <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('ecommerce')">Estimer ce service →</a>
+              <a href="#tarifs" class="btn btn-secondary btn-sm">Estimer ce service →</a>
             </div>
           </article>
 
@@ -3142,7 +3271,7 @@
               Zéro prospect perdu et des heures précieuses gagnées au quotidien.
             </div>
             <div class="service-action">
-              <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('chatbot')">Estimer ce service →</a>
+              <a href="#tarifs" class="btn btn-secondary btn-sm">Estimer ce service →</a>
             </div>
           </article>
 
@@ -3163,7 +3292,7 @@
               Soyez trouvé facilement avant vos concurrents directs.
             </div>
             <div class="service-action">
-              <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('vitrine')">Estimer ce service →</a>
+              <a href="#tarifs" class="btn btn-secondary btn-sm">Estimer ce service →</a>
             </div>
           </article>
 
@@ -3184,7 +3313,7 @@
               Une gestion sans faille et une vue claire sur votre rentabilité.
             </div>
             <div class="service-action">
-              <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('app')">Estimer ce service →</a>
+              <a href="#tarifs" class="btn btn-secondary btn-sm">Estimer ce service →</a>
             </div>
           </article>
 
@@ -3205,7 +3334,7 @@
               Votre site reste opérationnel, fluide et protégé 365 jours par an.
             </div>
             <div class="service-action">
-              <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('vitrine')">Estimer ce service →</a>
+              <a href="#tarifs" class="btn btn-secondary btn-sm">Estimer ce service →</a>
             </div>
           </article>
 
@@ -3214,210 +3343,116 @@
     </section>
 
     <!-- ==========================================================================
-         INTERACTIVE DEVIS & COST ESTIMATOR (EXCLUSIVE UX TECHNOLOGY)
+         PACKS & TARIFS SECTION
          ========================================================================== -->
-    <section class="section simulator-section" id="simulateur">
+    <section class="section" id="tarifs">
       <div class="container">
         <div class="section-header">
-          <div class="badge badge-primary">Technologie Interactive UX</div>
-          <h2>Simulateur de Devis Instantané</h2>
-          <p>Personnalisez les options de votre projet et obtenez une estimation transparente en temps réel, prête à être transmise sur WhatsApp ou par e-mail en 1 clic.</p>
+          <div class="badge badge-primary">Tarifs Clairs &amp; Accessibles</div>
+          <h2>Des packs transparents, adaptés à votre budget</h2>
+          <p>Choisissez la formule qui correspond à votre stade d'activité et démarrez directement sur WhatsApp, sans frais cachés.</p>
         </div>
 
-        <div class="simulator-grid">
-          
-          <!-- Configuration Card -->
-          <div class="sim-card">
-            
-            <!-- Step 1: Project Type -->
-            <div class="sim-step-title">
-              <span class="step-num">1</span>
-              <span>Sélectionnez votre type de projet</span>
+        <div class="packs-grid">
+
+          <!-- Pack 1 : Express -->
+          <article class="pack-card">
+            <div class="pack-header">
+              <h3 class="pack-title">⚡ Vitrine One-Page Express</h3>
+              <p class="pack-sub">Idéal pour artisans, freelances, boutiques de quartier et TPE.</p>
             </div>
-
-            <div class="project-types-grid">
-              <div class="project-type-card selected" data-type="express" data-base="80000" data-delay="7">
-                <span class="pt-name">⚡ Vitrine One-Page Express</span>
-                <span class="pt-desc">Idéal pour artisans, boutiques de quartier, freelances et TPE. Page unique mobile-first prête en 5–7 jours.</span>
-                <span class="pt-price">Dès 80 000 FCFA</span>
-              </div>
-              <div class="project-type-card" data-type="vitrine" data-base="180000" data-delay="12">
-                <span class="pt-name">🌐 Site Vitrine Multi-pages Pro</span>
-                <span class="pt-desc">Idéal pour commerces, cabinets et PME. 3 à 5 pages avec SEO local inclus.</span>
-                <span class="pt-price">Dès 180 000 FCFA</span>
-              </div>
-              <div class="project-type-card" data-type="ecommerce" data-base="450000" data-delay="18">
-                <span class="pt-name">🛒 Boutique E-commerce</span>
-                <span class="pt-desc">Catalogue, panier WhatsApp & paiements Mobile Money.</span>
-                <span class="pt-price">Dès 450 000 FCFA</span>
-              </div>
-              <div class="project-type-card" data-type="chatbot" data-base="200000" data-delay="10">
-                <span class="pt-name">🤖 Chatbot & Automatisation</span>
-                <span class="pt-desc">Assistant intelligent connecté pour WhatsApp & Web.</span>
-                <span class="pt-price">Dès 200 000 FCFA</span>
-              </div>
-              <div class="project-type-card" data-type="app" data-base="750000" data-delay="30">
-                <span class="pt-name">⚙️ Application sur-mesure</span>
-                <span class="pt-desc">Gestion commerciale (SCMS), ERP, CRM, stocks.</span>
-                <span class="pt-price">Dès 750 000 FCFA</span>
-              </div>
+            <div class="pack-price-box">
+              <div class="pack-price-label">À partir de</div>
+              <div class="pack-price-val">80 000 FCFA</div>
+              <div class="pack-price-meta">~ 122 € • Livré en 5 à 7 jours</div>
             </div>
+            <ul class="pack-features">
+              <li>Page unique moderne &amp; 100 % mobile-first</li>
+              <li>Présentation claire de vos offres &amp; services</li>
+              <li>Bouton WhatsApp direct &amp; formulaire sécurisé</li>
+              <li>Localisation Google Maps &amp; HTTPS sécurisé</li>
+            </ul>
+            <a href="https://wa.me/2290161631431?text=Bonjour%20NOMBA%20DIGITAL%2C%20je%20souhaite%20commander%20le%20pack%20Vitrine%20One-Page%20Express%20(%C3%A0%20partir%20de%2080%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%; justify-content:center;">
+              <span>Choisir ce pack</span>
+            </a>
+          </article>
 
-            <!-- Step 2: Addon Options -->
-            <div class="sim-step-title">
-              <span class="step-num">2</span>
-              <span>Choisissez vos options indispensables</span>
+          <!-- Pack 2 : Vitrine Pro (Populaire) -->
+          <article class="pack-card featured">
+            <span class="pack-badge-top">Le plus demandé</span>
+            <div class="pack-header">
+              <h3 class="pack-title">🌐 Site Vitrine Pro</h3>
+              <p class="pack-sub">Idéal pour PME, cabinets, agences et entreprises en croissance.</p>
             </div>
-
-            <div class="options-grid">
-              <label class="option-item">
-                <input type="checkbox" name="sim_opt" value="momo" data-cost="60000" checked>
-                <div class="option-left">
-                  <div class="custom-checkbox">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                  <div class="option-info">
-                    <span class="option-name">Passerelle Paiement Mobile Money & Cartes</span>
-                    <span class="option-sub">Intégration MTN MoMo, Moov Money, Celtiis Cash, Wave & Cartes</span>
-                  </div>
-                </div>
-                <span class="option-price-tag">+60 000 F</span>
-              </label>
-
-              <label class="option-item">
-                <input type="checkbox" name="sim_opt" value="seo" data-cost="45000" checked>
-                <div class="option-left">
-                  <div class="custom-checkbox">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                  <div class="option-info">
-                    <span class="option-name">Pack Référencement Google SEO Pro & Fiche Maps</span>
-                    <span class="option-sub">Indexation Search Console, mots-clés Bénin & visibilité locale</span>
-                  </div>
-                </div>
-                <span class="option-price-tag">+45 000 F</span>
-              </label>
-
-              <label class="option-item">
-                <input type="checkbox" name="sim_opt" value="host" data-cost="50000" checked>
-                <div class="option-left">
-                  <div class="custom-checkbox">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                  <div class="option-info">
-                    <span class="option-name">Nom de domaine (.bj ou .com) + Hébergement Cloud Sécurisé 1 An</span>
-                    <span class="option-sub">Certificat SSL HTTPS, e-mails professionnels & serveurs rapides</span>
-                  </div>
-                </div>
-                <span class="option-price-tag">+50 000 F</span>
-              </label>
-
-              <label class="option-item">
-                <input type="checkbox" name="sim_opt" value="training" data-cost="30000">
-                <div class="option-left">
-                  <div class="custom-checkbox">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                  <div class="option-info">
-                    <span class="option-name">Formation vidéo & Guide d'administration pas à pas</span>
-                    <span class="option-sub">Autonomie complète pour modifier vos textes, prix et ajouter des produits</span>
-                  </div>
-                </div>
-                <span class="option-price-tag">+30 000 F</span>
-              </label>
-
-              <label class="option-item">
-                <input type="checkbox" name="sim_opt" value="maint" data-cost="60000">
-                <div class="option-left">
-                  <div class="custom-checkbox">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                  <div class="option-info">
-                    <span class="option-name">Garantie & Support technique prioritaire 3 mois</span>
-                    <span class="option-sub">Mises à jour régulières, sauvegardes automatiques et assistance express</span>
-                  </div>
-                </div>
-                <span class="option-price-tag">+60 000 F</span>
-              </label>
+            <div class="pack-price-box">
+              <div class="pack-price-label">À partir de</div>
+              <div class="pack-price-val">180 000 FCFA</div>
+              <div class="pack-price-meta">~ 274 € • Livré en 10 à 14 jours</div>
             </div>
+            <ul class="pack-features">
+              <li>3 à 5 pages complètes (Accueil, Services, À propos, Contact)</li>
+              <li>Optimisation SEO Google Bénin &amp; fiche Maps</li>
+              <li>Design sur-mesure haute performance</li>
+              <li>Prise en main &amp; accompagnement inclus</li>
+            </ul>
+            <a href="https://wa.me/2290161631431?text=Bonjour%20NOMBA%20DIGITAL%2C%20je%20souhaite%20commander%20le%20pack%20Site%20Vitrine%20Pro%20(%C3%A0%20partir%20de%20180%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; justify-content:center;">
+              <span>Choisir ce pack</span>
+            </a>
+          </article>
 
-            <!-- Step 3: Delivery Speed -->
-            <div class="sim-step-title">
-              <span class="step-num">3</span>
-              <span>Délai de réalisation souhaité</span>
+          <!-- Pack 3 : E-commerce -->
+          <article class="pack-card">
+            <div class="pack-header">
+              <h3 class="pack-title">🛒 Boutique E-commerce</h3>
+              <p class="pack-sub">Vendez en ligne 24h/24 avec WhatsApp &amp; Mobile Money.</p>
             </div>
-
-            <div class="delay-grid">
-              <div class="delay-card selected" data-speed="standard" data-mult="1">
-                <div style="font-size:0.95rem; font-weight:700;">Standard (Recommandé)</div>
-                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Délai optimal sans surcoût</div>
-              </div>
-              <div class="delay-card" data-speed="express" data-mult="1.25">
-                <div style="font-size:0.95rem; font-weight:700;">⚡ Express Prioritaire</div>
-                <div style="font-size:0.78rem; color:var(--brand-primary); margin-top:2px;">Livraison 2x plus rapide (+25%)</div>
-              </div>
+            <div class="pack-price-box">
+              <div class="pack-price-label">À partir de</div>
+              <div class="pack-price-val">450 000 FCFA</div>
+              <div class="pack-price-meta">~ 686 € • Livré en 15 à 21 jours</div>
             </div>
+            <ul class="pack-features">
+              <li>Catalogue produits &amp; panier d'achat fluide</li>
+              <li>Commande rapide envoyée sur WhatsApp</li>
+              <li>Paiement MTN MoMo, Moov Money &amp; cartes</li>
+              <li>Gestion simple des produits &amp; commandes</li>
+            </ul>
+            <a href="https://wa.me/2290161631431?text=Bonjour%20NOMBA%20DIGITAL%2C%20je%20souhaite%20commander%20le%20pack%20Boutique%20E-commerce%20(%C3%A0%20partir%20de%20450%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%; justify-content:center;">
+              <span>Choisir ce pack</span>
+            </a>
+          </article>
 
-          </div>
-
-          <!-- Dynamic Live Summary Card (Sticky) -->
-          <div class="sim-summary-card">
-            <h3 class="sim-summary-title">Votre Devis Estimatif</h3>
-            
-            <div class="summary-list">
-              <div class="summary-item">
-                <span>Type de projet :</span>
-                <strong id="sumProjectName">Site Vitrine Pro</strong>
-              </div>
-              <div class="summary-item">
-                <span>Options incluses :</span>
-                <strong id="sumOptionsCount">3 sélectionnées</strong>
-              </div>
-              <div class="summary-item">
-                <span>Rythme de réalisation :</span>
-                <strong id="sumDelayType">Standard</strong>
-              </div>
-              
-              <div class="delay-estimate-pill">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <span>Délai estimé : <strong id="sumDays">10 à 15 jours ouvrés</strong></span>
-              </div>
-
-              <div class="summary-item total-row">
-                <div>
-                  <div style="font-weight:700; color:var(--text-heading); font-size:1rem;">Estimation globale</div>
-                  <div style="font-size:0.75rem; color:var(--text-muted);">Cahier des charges sur-mesure</div>
-                </div>
-                <div class="price-box">
-                  <div class="total-price-val" id="sumPriceFcfa">405 000 FCFA</div>
-                  <div class="total-price-eur" id="sumPriceEur">~ 618 EUR</div>
-                </div>
-              </div>
+          <!-- Pack 4 : Chatbot & Sur-mesure -->
+          <article class="pack-card">
+            <div class="pack-header">
+              <h3 class="pack-title">🤖 Chatbot IA &amp; Sur-Mesure</h3>
+              <p class="pack-sub">Automatisez vos réponses ou digitalisez votre gestion interne.</p>
             </div>
-
-            <!-- Action buttons for devis -->
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <button class="btn btn-whatsapp btn-lg" id="btnSendWhatsApp" style="width:100%;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.17c-.24.68-1.4 1.28-1.94 1.34-.51.06-1.18.09-3.41-.83-2.68-1.1-4.41-3.83-4.54-4-.14-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.93-2.22.25-.26.54-.33.72-.33.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.54.78 1.9.85 2.04.07.14.12.3.02.48-.09.18-.14.3-.28.47-.14.16-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.6 1.98 1.1 1 2.03 1.31 2.31 1.45.28.14.45.12.62-.07.17-.18.73-.85.92-1.15.19-.3.38-.25.64-.15.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.72-.17 1.4z"/></svg>
-                <span>Valider & Envoyer sur WhatsApp</span>
-              </button>
-
-              <button class="btn btn-secondary" id="btnSendEmail" style="width:100%;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                <span>Transmettre par e-mail</span>
-              </button>
+            <div class="pack-price-box">
+              <div class="pack-price-label">À partir de</div>
+              <div class="pack-price-val">200 000 FCFA</div>
+              <div class="pack-price-meta">Chatbot dès 200k • App métier dès 750k</div>
             </div>
-
-            <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin:0;">
-              🔒 Devis sans engagement. Nous affinons ensemble vos besoins avant tout démarrage.
-            </p>
-          </div>
+            <ul class="pack-features">
+              <li>Chatbot IA 24h/24 (site web &amp; WhatsApp)</li>
+              <li>Logiciel de gestion sur-mesure (SCMS / ERP)</li>
+              <li>Tableaux de bord &amp; suivi de stock/ventes</li>
+              <li>Devis précis après étude de vos besoins</li>
+            </ul>
+            <a href="https://wa.me/2290161631431?text=Bonjour%20NOMBA%20DIGITAL%2C%20je%20souhaite%20discuter%20d%27un%20projet%20Chatbot%20IA%20ou%20Application%20sur-mesure." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%; justify-content:center;">
+              <span>Discuter du projet</span>
+            </a>
+          </article>
 
         </div>
+
+        <p class="pack-note">
+          Options disponibles sur demande : nom de domaine (.bj / .com) + hébergement 1 an, identité visuelle &amp; logo, ou maintenance mensuelle. <a href="#contact" style="color:var(--brand-primary); font-weight:700;">Demander un devis personnalisé →</a>
+        </p>
       </div>
     </section>
 
-    <!-- ==========================================================================
+<!-- ==========================================================================
          PORTFOLIO & REALISATIONS SECTION
          ========================================================================== -->
     <section class="section" id="realisations">
@@ -3557,7 +3592,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Zéro lead perdu en dehors des heures de bureau</li>
               </ul>
               <div class="project-actions">
-                <a href="#simulateur" class="btn btn-secondary btn-sm" onclick="selectSimType('chatbot')" style="flex:1;">Configurer mon bot</a>
+                <a href="#tarifs" class="btn btn-secondary btn-sm" style="flex:1;">Configurer mon bot</a>
                 <a href="https://wa.me/2290161631431?text=Bonjour%20NOMBA%20DIGITAL%2C%20je%20souhaite%20un%20chatbot%20sur%20WhatsApp" target="_blank" class="btn btn-whatsapp btn-sm">Tester</a>
               </div>
             </div>
@@ -3985,7 +4020,7 @@
           <ul class="footer-links">
             <li><a href="#accueil">Accueil</a></li>
             <li><a href="#services">Nos Services</a></li>
-            <li><a href="#simulateur">Simulateur de Devis</a></li>
+            <li><a href="#tarifs">Packs &amp; Tarifs</a></li>
             <li><a href="#realisations">Nos Réalisations</a></li>
             <li><a href="#avantages">Pourquoi Nous</a></li>
             <li><a href="#fondateur">À propos du Fondateur</a></li>
@@ -4011,7 +4046,7 @@
             <li><a href="mailto:nombaalbouchra71@gmail.com">nombaalbouchra71@gmail.com</a></li>
             <li><span>Cotonou, Bénin & International</span></li>
             <li style="margin-top:10px;">
-              <a href="#simulateur" class="btn btn-primary btn-sm" style="display:inline-flex;">Simuler un projet</a>
+              <a href="#tarifs" class="btn btn-primary btn-sm" style="display:inline-flex;">Voir les tarifs</a>
             </li>
           </ul>
         </div>
@@ -4169,146 +4204,6 @@
     });
 
     /* ==========================================================================
-       INTERACTIVE DEVIS SIMULATOR LOGIC
-       ========================================================================== */
-    const typeCards = document.querySelectorAll(".project-type-card");
-    const optionCheckboxes = document.querySelectorAll("input[name='sim_opt']");
-    const delayCards = document.querySelectorAll(".delay-card");
-
-    let simState = {
-      typeName: "Vitrine One-Page Express",
-      typeKey: "express",
-      basePrice: 80000,
-      baseDays: 7,
-      optionsTotal: 155000,
-      optionsList: [
-        "Passerelle Paiement Mobile Money & Cartes",
-        "Pack Référencement Google SEO Pro & Fiche Maps",
-        "Nom de domaine (.bj ou .com) + Hébergement Cloud Sécurisé 1 An"
-      ],
-      speedMultiplier: 1,
-      speedName: "Standard",
-      speedDaysMultiplier: 1
-    };
-
-    function updateSimulation() {
-      // Base
-      const selectedCard = document.querySelector(".project-type-card.selected");
-      if (selectedCard) {
-        simState.typeName = selectedCard.querySelector(".pt-name").textContent.trim();
-        simState.typeKey = selectedCard.dataset.type;
-        simState.basePrice = parseInt(selectedCard.dataset.base, 10);
-        simState.baseDays = parseInt(selectedCard.dataset.delay, 10);
-      }
-
-      // Options
-      let optSum = 0;
-      let optList = [];
-      optionCheckboxes.forEach(cb => {
-        if (cb.checked) {
-          optSum += parseInt(cb.dataset.cost, 10);
-          const name = cb.closest(".option-item").querySelector(".option-name").textContent.trim();
-          optList.push(name);
-        }
-      });
-      simState.optionsTotal = optSum;
-      simState.optionsList = optList;
-
-      // Speed
-      const selectedDelay = document.querySelector(".delay-card.selected");
-      if (selectedDelay) {
-        simState.speedMultiplier = parseFloat(selectedDelay.dataset.mult);
-        simState.speedName = selectedDelay.dataset.speed === "express" ? "Express Prioritaire" : "Standard";
-        simState.speedDaysMultiplier = selectedDelay.dataset.speed === "express" ? 0.6 : 1;
-      }
-
-      // Calculation
-      const rawTotal = (simState.basePrice + simState.optionsTotal) * simState.speedMultiplier;
-      const finalPrice = Math.round(rawTotal / 5000) * 5000; // Round to nearest 5k FCFA
-      const finalEur = Math.round(finalPrice / 655.957);
-
-      const calculatedMinDays = Math.max(5, Math.round(simState.baseDays * simState.speedDaysMultiplier));
-      const calculatedMaxDays = calculatedMinDays + (simState.speedName === "Express Prioritaire" ? 3 : 5);
-
-      // Render in UI
-      document.getElementById("sumProjectName").textContent = simState.typeName;
-      document.getElementById("sumOptionsCount").textContent = `${optList.length} option${optList.length > 1 ? "s" : ""} sélectionnée${optList.length > 1 ? "s" : ""}`;
-      document.getElementById("sumDelayType").textContent = simState.speedName;
-      document.getElementById("sumDays").textContent = `${calculatedMinDays} à ${calculatedMaxDays} jours ouvrés`;
-      document.getElementById("sumPriceFcfa").textContent = `${finalPrice.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById("sumPriceEur").textContent = `~ ${finalEur.toLocaleString('fr-FR')} EUR`;
-    }
-
-    // Type selection
-    typeCards.forEach(card => {
-      card.addEventListener("click", () => {
-        typeCards.forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
-        updateSimulation();
-    saveSimulatorState();
-      });
-    });
-
-    // Checkbox toggles
-    optionCheckboxes.forEach(cb => {
-      cb.addEventListener("change", updateSimulation);
-    });
-
-    // Delay selector
-    delayCards.forEach(d => {
-      d.addEventListener("click", () => {
-        delayCards.forEach(card => card.classList.remove("selected"));
-        d.classList.add("selected");
-        updateSimulation();
-      });
-    });
-
-    // Function to pre-select simulator type from service cards
-    window.selectSimType = function(type) {
-      const target = document.querySelector(`.project-type-card[data-type="${type}"]`);
-      if (target) {
-        typeCards.forEach(c => c.classList.remove("selected"));
-        target.classList.add("selected");
-        updateSimulation();
-      }
-    };
-
-    // Format message generator for Devis
-    function buildDevisSummaryMessage() {
-      const priceFcfa = document.getElementById("sumPriceFcfa").textContent;
-      const delay = document.getElementById("sumDays").textContent;
-
-      let msg = `Bonjour NOMBA DIGITAL !\n\n`;
-      msg += `J'ai configuré mon projet sur votre simulateur web :\n`;
-      msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-      msg += `• Projet : ${simState.typeName}\n`;
-      msg += `• Rythme : ${simState.speedName} (${delay})\n`;
-      msg += `• Options incluses (${simState.optionsList.length}) :\n`;
-      simState.optionsList.forEach(opt => {
-        msg += `   - ${opt}\n`;
-      });
-      msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-      msg += `• Estimation : ${priceFcfa}\n\n`;
-      msg += `Pouvez-vous m'en dire plus et me confirmer les prochaines étapes ? Merci !`;
-      return msg;
-    }
-
-    document.getElementById("btnSendWhatsApp").addEventListener("click", () => {
-      const text = buildDevisSummaryMessage();
-      window.open(getWaLink(text), "_blank");
-    });
-
-    document.getElementById("btnSendEmail").addEventListener("click", () => {
-      const text = buildDevisSummaryMessage();
-      const subject = encodeURIComponent(`Demande de Devis — ${simState.typeName}`);
-      const body = encodeURIComponent(text);
-      window.location.href = `mailto:${EMAIL_ADDR}?subject=${subject}&body=${body}`;
-    });
-
-    // Initial calculation run
-    updateSimulation();
-
-    /* ==========================================================================
        PORTFOLIO FILTERING
        ========================================================================== */
     const filterBtns = document.querySelectorAll(".filter-btn");
@@ -4408,51 +4303,7 @@
       });
     }
 
-    /* ==========================================================================
-       AUTO-BACKUP / SAUVEGARDE AUTOMATIQUE DU SIMULATEUR
-       ========================================================================== */
-    const SIM_STORAGE_KEY = "nomba_sim_state_backup";
-
-    function saveSimulatorState() {
-      try {
-        const backupData = {
-          typeKey: simState.typeKey,
-          speed: document.querySelector(".delay-card.selected")?.dataset.speed || "standard",
-          options: Array.from(optionCheckboxes).filter(cb => cb.checked).map(cb => cb.value)
-        };
-        localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(backupData));
-      } catch (e) {}
-    }
-
-    function restoreSimulatorState() {
-      try {
-        const saved = localStorage.getItem(SIM_STORAGE_KEY);
-        if (!saved) return;
-        const data = JSON.parse(saved);
-        if (data.typeKey) {
-          projectTypeCards.forEach(c => {
-            c.classList.toggle("selected", c.dataset.type === data.typeKey);
-          });
-        }
-        if (Array.isArray(data.options)) {
-          optionCheckboxes.forEach(cb => {
-            cb.checked = data.options.includes(cb.value);
-            const parent = cb.closest(".option-item");
-            if (parent) parent.classList.toggle("selected", cb.checked);
-          });
-        }
-        if (data.speed) {
-          delayCards.forEach(d => {
-            d.classList.toggle("selected", d.dataset.speed === data.speed);
-          });
-        }
-      } catch (e) {}
-    }
-
-    // Call restore before initial update
-    restoreSimulatorState();
-
-    const contactForm = document.getElementById("contactForm");
+const contactForm = document.getElementById("contactForm");
     const formLoadedAt = Date.now();
 
     contactForm.addEventListener("submit", (e) => {
