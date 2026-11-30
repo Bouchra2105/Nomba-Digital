@@ -37,7 +37,9 @@
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 
   <style>
     /* ==========================================================================
@@ -1010,6 +1012,11 @@
     /* ==========================================================================
        INTERACTIVE DEVIS & COST ESTIMATOR (EXCLUSIVE UX TECHNOLOGY)
        ========================================================================== */
+    /* Optimisation rendu progressif des sections basses */
+    #realisations, #avantages, #fondateur, #graphiste, #faq, #contact {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 650px;
+    }
     /* ==========================================================================
        PACKS & TARIFS SECTION
        ========================================================================== */
@@ -1044,7 +1051,7 @@
       top: -12px;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--brand-primary), var(--brand-cyan));
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -1092,7 +1099,7 @@
     }
     .pack-price-meta {
       font-size: 0.8rem;
-      color: var(--brand-cyan);
+      color: var(--brand-secondary);
       font-weight: 600;
       margin-top: 4px;
     }
@@ -1139,284 +1146,6 @@
         padding: 24px 18px;
       }
     }
-    .simulator-section {
-      background: var(--bg-card-alt);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .simulator-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: flex-start;
-    }
-
-    .sim-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sim-step-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-heading);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--brand-primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    /* Project Type Selector */
-    .project-types-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 30px;
-    }
-    .project-type-card {
-      background: var(--bg-card-alt);
-      border: 2px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: all 0.2s ease;
-      position: relative;
-      overflow: hidden;
-      min-width: 0;
-    }
-    .project-type-card:hover {
-      border-color: var(--brand-primary);
-      transform: translateY(-2px);
-    }
-    .project-type-card.selected {
-      border-color: var(--brand-primary);
-      background: rgba(67, 24, 255, 0.06);
-    }
-    [data-theme="dark"] .project-type-card.selected {
-      background: rgba(67, 24, 255, 0.18);
-      border-color: #7551FF;
-    }
-    .project-type-card .pt-name {
-      font-weight: 700;
-      color: var(--text-heading);
-      font-size: 1rem;
-      word-break: break-word;
-    }
-    .project-type-card .pt-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-    .project-type-card .pt-price {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--brand-secondary);
-      margin-top: 4px;
-    }
-
-    /* Options Checkbox Grid */
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-    .option-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-    .option-item:hover {
-      border-color: var(--brand-secondary);
-    }
-    .option-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .custom-checkbox {
-      width: 22px;
-      height: 22px;
-      border: 2px solid var(--border-color);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      background: var(--bg-card);
-    }
-    .option-item input {
-      display: none;
-    }
-    .option-item input:checked + .option-left .custom-checkbox {
-      background: var(--brand-primary);
-      border-color: var(--brand-primary);
-    }
-    .option-item input:checked + .option-left .custom-checkbox svg {
-      display: block;
-    }
-    .custom-checkbox svg {
-      display: none;
-      width: 14px;
-      height: 14px;
-      color: #fff;
-    }
-    .option-info {
-      display: flex;
-      flex-direction: column;
-    }
-    .option-name {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text-heading);
-    }
-    .option-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .option-price-tag {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-heading);
-    }
-
-    /* Delay Selector */
-    .delay-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .delay-card {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .delay-card.selected {
-      border-color: var(--brand-primary);
-      background: rgba(67, 24, 255, 0.08);
-      font-weight: 700;
-      color: var(--text-heading);
-    }
-
-    /* Estimation Summary Card (Sticky) */
-    .sim-summary-card {
-      position: sticky;
-      top: 100px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .sim-summary-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-heading);
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 14px;
-    }
-    .summary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-    .summary-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      color: var(--text-body);
-      min-width: 0;
-      max-width: 100%;
-      overflow: hidden;
-    }
-    .summary-item > :first-child {
-      flex-shrink: 0;
-      max-width: 55%;
-    }
-    .summary-item > strong,
-    .summary-item > :last-child:not(:first-child) {
-      text-align: right;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      min-width: 0;
-      max-width: 55%;
-    }
-    .summary-item.total-row {
-      margin-top: 10px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border-color);
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .price-box {
-      text-align: right;
-      flex-shrink: 0;
-      min-width: 0;
-      word-break: break-word;
-    }
-    .total-price-val {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text-heading);
-      letter-spacing: -0.02em;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-    .total-price-eur {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .delay-estimate-pill {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--text-heading);
-    }
-
     /* ==========================================================================
        PORTFOLIO & REALISATIONS SECTION
        ========================================================================== */
@@ -2009,6 +1738,48 @@
     /* ==========================================================================
        FLOATING WHATSAPP & TOAST NOTIFICATION
        ========================================================================== */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 86px;
+      right: 24px;
+      z-index: 989;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      color: var(--text-heading);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .scroll-top-btn:hover {
+      background: var(--brand-primary);
+      color: #fff;
+      border-color: var(--brand-primary);
+      transform: translateY(-3px);
+    }
+    @media (max-width: 640px) {
+      .scroll-top-btn {
+        bottom: 78px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+      }
+    }
     .fab-whatsapp {
       position: fixed;
       bottom: 24px;
@@ -2456,116 +2227,6 @@
       }
 
       /* ========================================
-         SIMULATEUR DE DEVIS
-         ======================================== */
-      .sim-card {
-        padding: 20px 14px;
-        border-radius: var(--radius-md);
-      }
-      .project-types-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .project-type-card {
-        padding: 14px;
-        overflow: hidden;
-        min-width: 0;
-      }
-      .project-type-card .pt-name {
-        word-break: break-word;
-        font-size: 0.95rem;
-      }
-      .project-type-card .pt-desc {
-        word-break: break-word;
-        overflow-wrap: anywhere;
-        font-size: 0.8rem;
-      }
-      .option-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 12px 14px;
-      }
-      .option-left { width: 100%; }
-      .option-name { word-break: break-word; }
-      .option-price-tag {
-        margin-left: 36px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--brand-secondary);
-        background: rgba(8, 191, 253, 0.1);
-        padding: 2px 10px;
-        border-radius: var(--radius-full);
-      }
-      .delay-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      /* Carte résumé devis */
-      .sim-summary-card {
-        padding: 20px 14px;
-        border-radius: var(--radius-md);
-        overflow: hidden;
-      }
-      .summary-list {
-        overflow: hidden;
-        gap: 12px;
-      }
-      /* Chaque ligne label/valeur : empilé verticalement */
-      .summary-item {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 2px !important;
-        overflow: hidden;
-        max-width: 100%;
-      }
-      .summary-item > :first-child,
-      .summary-item > span:first-child {
-        font-size: 0.73rem !important;
-        color: var(--text-muted) !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.05em !important;
-        font-weight: 600 !important;
-        max-width: 100% !important;
-      }
-      .summary-item > strong,
-      .summary-item > :last-child {
-        text-align: left !important;
-        max-width: 100% !important;
-        font-size: 0.92rem !important;
-        color: var(--text-heading) !important;
-        word-break: break-word !important;
-        overflow-wrap: anywhere !important;
-      }
-      /* Ligne total : empilé */
-      .summary-item.total-row {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        padding-top: 16px !important;
-        margin-top: 12px !important;
-      }
-      .price-box {
-        text-align: left !important;
-        width: 100% !important;
-      }
-      .total-price-val {
-        font-size: 1.5rem !important;
-        word-break: break-word !important;
-        white-space: normal !important;
-      }
-      .total-price-eur {
-        font-size: 0.82rem;
-      }
-      .delay-estimate-pill {
-        font-size: 0.8rem;
-        padding: 10px 12px;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-
-      /* ========================================
          FONDATEUR
          ======================================== */
       .founder-card {
@@ -2925,6 +2586,8 @@
     }
 
   </style>
+  <link rel="dns-prefetch" href="https://mail.google.com">
+  <link rel="preconnect" href="https://mail.google.com" crossorigin>
 </head>
 <body>
 
@@ -2938,8 +2601,8 @@
   <header class="site-header">
     <div class="nav-wrapper">
       <a href="#accueil" class="brand-logo" aria-label="Accueil NOMBA DIGITAL">
-        <img src="assets/logo-horizontal.png" alt="Logo officiel NOMBA DIGITAL - Agence web et solutions digitales au Bénin (Thème sombre)" class="brand-logo-img logo-theme-dark" height="42">
-        <img src="assets/logo-horizontal-light.png" alt="Logo officiel NOMBA DIGITAL - Agence web et solutions digitales au Bénin (Thème clair)" class="brand-logo-img logo-theme-light" height="42">
+        <img src="assets/logo-horizontal.png" alt="Logo officiel NOMBA DIGITAL - Agence web et solutions digitales au Bénin (Thème sombre)" class="brand-logo-img logo-theme-dark" height="42" decoding="async" fetchpriority="high">
+        <img src="assets/logo-horizontal-light.png" alt="Logo officiel NOMBA DIGITAL - Agence web et solutions digitales au Bénin (Thème clair)" class="brand-logo-img logo-theme-light" height="42" decoding="async" fetchpriority="high">
       </a>
 
       <!-- Desktop Navigation Links -->
@@ -3025,7 +2688,7 @@
             </h1>
 
             <p class="hero-lead">
-              Sites vitrines percutants, boutiques e-commerce connectées à WhatsApp & Mobile Money, et chatbots IA conçus pour <strong>attirer des prospects qualifiés et maximiser vos ventes</strong> au Bénin comme à l'international. <strong style="color:var(--brand-cyan);">Dès 80 000 FCFA.</strong>
+              Sites vitrines percutants, boutiques e-commerce connectées à WhatsApp & Mobile Money, et chatbots IA conçus pour <strong>attirer des prospects qualifiés et maximiser vos ventes</strong> au Bénin comme à l'international. <strong style="color:var(--brand-secondary);">Dès 80 000 FCFA.</strong>
             </p>
 
             <div class="hero-actions">
@@ -3134,7 +2797,7 @@
               <!-- Live WhatsApp order feed -->
               <div class="mockup-feed">
                 <span class="feed-pulse"></span>
-                <span>🛍️ <strong>Marcx-Dressing</strong> : Nouvelle commande WhatsApp reçue il y a 3 min</span>
+                <span><strong>Marcx-Dressing</strong> : Nouvelle commande WhatsApp reçue il y a 3 min</span>
               </div>
             </div>
 
@@ -3358,7 +3021,7 @@
           <!-- Pack 1 : Express -->
           <article class="pack-card">
             <div class="pack-header">
-              <h3 class="pack-title">⚡ Vitrine One-Page Express</h3>
+              <h3 class="pack-title">Vitrine One-Page Express</h3>
               <p class="pack-sub">Idéal pour artisans, freelances, boutiques de quartier et TPE.</p>
             </div>
             <div class="pack-price-box">
@@ -3388,7 +3051,7 @@
           <article class="pack-card featured">
             <span class="pack-badge-top">Le plus demandé</span>
             <div class="pack-header">
-              <h3 class="pack-title">🌐 Site Vitrine Pro</h3>
+              <h3 class="pack-title">Site Vitrine Pro</h3>
               <p class="pack-sub">Idéal pour PME, cabinets, agences et entreprises en croissance.</p>
             </div>
             <div class="pack-price-box">
@@ -3417,7 +3080,7 @@
           <!-- Pack 3 : E-commerce -->
           <article class="pack-card">
             <div class="pack-header">
-              <h3 class="pack-title">🛒 Boutique E-commerce</h3>
+              <h3 class="pack-title">Boutique E-commerce</h3>
               <p class="pack-sub">Vendez en ligne 24h/24 avec WhatsApp &amp; Mobile Money.</p>
             </div>
             <div class="pack-price-box">
@@ -3446,7 +3109,7 @@
           <!-- Pack 4 : Chatbot & Sur-mesure -->
           <article class="pack-card">
             <div class="pack-header">
-              <h3 class="pack-title">🤖 Chatbot IA &amp; Sur-Mesure</h3>
+              <h3 class="pack-title">Chatbot IA &amp; Sur-Mesure</h3>
               <p class="pack-sub">Automatisez vos réponses ou digitalisez votre gestion interne.</p>
             </div>
             <div class="pack-price-box">
@@ -3690,7 +3353,7 @@
         <div class="founder-card">
           <div class="founder-media">
             <div class="founder-avatar-wrap" style="overflow:hidden; padding:0; background:#000; border: 4px solid var(--border-glow);">
-              <img src="assets/fondateur.jpg" alt="NOMBA Al’Bouchra, Fondateur et Développeur Principal de NOMBA DIGITAL" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;">
+              <img src="assets/fondateur.jpg" alt="NOMBA Al’Bouchra, Fondateur et Développeur Principal de NOMBA DIGITAL" width="190" height="190" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:center 12%; transform:scale(1.08); display:block;">
               <div class="online-indicator" title="Disponible pour vos projets"></div>
             </div>
             <div>
@@ -3738,7 +3401,7 @@
         <div class="founder-card">
           <div class="founder-media">
             <div class="founder-avatar-wrap" style="overflow:hidden; padding:0; background:#000; border: 4px solid var(--border-glow);">
-              <img src="assets/abraham.jpg" alt="Abraham TOTTIN, Brand Designer &amp; Graphiste — Authentik Design" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;" loading="lazy">
+              <img src="assets/abraham.jpg" alt="Abraham TOTTIN, Brand Designer &amp; Graphiste — Authentik Design" width="190" height="190" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:center 12%; transform:scale(1.08); display:block;">
               <div class="online-indicator" title="Disponible pour vos projets graphiques"></div>
             </div>
             <div>
@@ -3850,7 +3513,7 @@
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                Vous pouvez utiliser directement notre <strong>simulateur interactif ci-dessus</strong> pour configurer vos options en temps réel, ou nous contacter sur WhatsApp au <strong>+229 01 61 63 14 31</strong>. Nous étudions votre projet dans les 24 heures et vous fournissons une proposition claire avec budget et calendrier garantis.
+                Vous pouvez consulter directement nos <strong>packs et tarifs ci-dessus</strong> ou nous contacter sur WhatsApp au <strong>+229 01 61 63 14 31</strong>. Nous étudions votre projet dans les 24 heures et vous fournissons une proposition claire avec budget et calendrier garantis.
               </div>
             </div>
           </div>
@@ -4033,8 +3696,8 @@
         <!-- Brand Col -->
         <div class="footer-brand">
           <a href="#accueil" class="brand-logo" style="margin-bottom: 6px;">
-            <img src="assets/logo-horizontal.png" alt="NOMBA DIGITAL - Création de sites internet et boutiques e-commerce à Cotonou" class="brand-logo-img logo-theme-dark" height="48">
-            <img src="assets/logo-horizontal-light.png" alt="NOMBA DIGITAL - Agence digitale de référence au Bénin" class="brand-logo-img logo-theme-light" height="48">
+            <img src="assets/logo-horizontal.png" alt="NOMBA DIGITAL - Création de sites internet et boutiques e-commerce à Cotonou" class="brand-logo-img logo-theme-dark" height="48" loading="lazy" decoding="async">
+            <img src="assets/logo-horizontal-light.png" alt="NOMBA DIGITAL - Agence digitale de référence au Bénin" class="brand-logo-img logo-theme-light" height="48" loading="lazy" decoding="async">
           </a>
           <p>
             Votre partenaire d'excellence au Bénin pour la création de sites web performants, boutiques e-commerce WhatsApp et solutions numériques sur-mesure.
@@ -4095,7 +3758,12 @@
   <!-- ==========================================================================
        FLOATING WHATSAPP SPEED-DIAL (FAB)
        ========================================================================== -->
-  <a href="https://wa.me/2290161631431?text=Bonjour%20l'%C3%A9quipe%20NOMBA%20DIGITAL%2C%0A%0AJe%20consulte%20actuellement%20votre%20site%20et%20souhaiterais%20obtenir%20des%20informations%20compl%C3%A9mentaires%20sur%20vos%20services%20et%20tarifs.%0A%0A%E2%80%A2%20Nom%20%2F%20Entreprise%20%3A%20%0A%E2%80%A2%20Service%20souhait%C3%A9%20%3A%20%0A%0AMerci%20par%20avance%20!" target="_blank" rel="noopener noreferrer" class="fab-whatsapp" aria-label="Discuter sur WhatsApp">
+    <!-- Back to top button -->
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Revenir en haut de la page" title="Revenir en haut">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+<a href="https://wa.me/2290161631431?text=Bonjour%20l'%C3%A9quipe%20NOMBA%20DIGITAL%2C%0A%0AJe%20consulte%20actuellement%20votre%20site%20et%20souhaiterais%20obtenir%20des%20informations%20compl%C3%A9mentaires%20sur%20vos%20services%20et%20tarifs.%0A%0A%E2%80%A2%20Nom%20%2F%20Entreprise%20%3A%20%0A%E2%80%A2%20Service%20souhait%C3%A9%20%3A%20%0A%0AMerci%20par%20avance%20!" target="_blank" rel="noopener noreferrer" class="fab-whatsapp" aria-label="Discuter sur WhatsApp">
     <div class="fab-pulse-ring"></div>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.17c-.24.68-1.4 1.28-1.94 1.34-.51.06-1.18.09-3.41-.83-2.68-1.1-4.41-3.83-4.54-4-.14-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.93-2.22.25-.26.54-.33.72-.33.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.54.78 1.9.85 2.04.07.14.12.3.02.48-.09.18-.14.3-.28.47-.14.16-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.6 1.98 1.1 1 2.03 1.31 2.31 1.45.28.14.45.12.62-.07.17-.18.73-.85.92-1.15.19-.3.38-.25.64-.15.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.72-.17 1.4z"/></svg>
     <span>Discuter sur WhatsApp</span>
@@ -4172,7 +3840,7 @@
       const current = document.documentElement.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
       applyTheme(next);
-      showToast(next === "dark" ? "🌙 Mode sombre activé" : "☀️ Mode clair activé");
+      showToast(next === "dark" ? "Mode sombre activé" : "Mode clair activé");
     });
 
     /* ==========================================================================
@@ -4319,7 +3987,7 @@
       btnAcceptCookies.addEventListener("click", () => {
         localStorage.setItem("nomba_cookie_consent", "accepted");
         if (cookieBanner) cookieBanner.classList.remove("show");
-        showToast("✓ Préférences enregistrées. Merci !");
+        showToast("Préférences enregistrées. Merci.");
         trackEvent("Consent", "Accepted");
       });
     }
@@ -4340,7 +4008,7 @@ const contactForm = document.getElementById("contactForm");
       e.preventDefault();
       if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
-        showToast("⚠️ Merci de remplir tous les champs obligatoires (*)");
+        showToast("Merci de remplir tous les champs obligatoires (*)");
         return;
       }
 
@@ -4364,7 +4032,7 @@ const contactForm = document.getElementById("contactForm");
       formatted += `Merci d'avance pour votre retour.`;
 
       // Open WhatsApp with prefilled message
-      showToast("🚀 Redirection vers WhatsApp pour envoyer votre message...");
+      showToast("Ouverture de WhatsApp...");
       setTimeout(() => {
         window.open(getWaLink(formatted), "_blank");
       }, 700);
@@ -4375,7 +4043,7 @@ const contactForm = document.getElementById("contactForm");
       btnContactEmail.addEventListener("click", () => {
         if (!contactForm.checkValidity()) {
           contactForm.reportValidity();
-          showToast("⚠️ Merci de remplir tous les champs obligatoires (*)");
+          showToast("Merci de remplir tous les champs obligatoires (*)");
           return;
         }
         const hp = document.getElementById("c_website_hp");
@@ -4400,10 +4068,8 @@ const contactForm = document.getElementById("contactForm");
         body += `Dans l'attente de votre retour,\nCordialement,\n${nom}`;
 
         const subject = encodeURIComponent(`[NOMBA DIGITAL] Demande de devis — ${srv} | ${nom}`);
-        showToast("📧 Ouverture de votre messagerie / Gmail...");
-        setTimeout(() => {
-          window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDR}&su=${subject}&body=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
-        }, 400);
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDR}&su=${subject}&body=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+        showToast("Ouverture de Gmail...");
       });
     }
 
@@ -4432,7 +4098,7 @@ const contactForm = document.getElementById("contactForm");
         <p>Chez <strong>NOMBA DIGITAL</strong>, la protection de votre vie privée est une priorité absolue. Nous collectons uniquement les informations indispensables pour traiter vos demandes de devis et projets web.</p>
 
         <h3 style="font-size:1.15rem; margin-top:20px; color:var(--text-heading);">1. Données Collectées</h3>
-        <p>Lorsque vous utilisez notre formulaire de contact ou notre simulateur de devis, vous nous transmettez vos coordonnées (nom, e-mail, numéro de téléphone WhatsApp, description de projet). Ces données sont exclusivement utilisées pour la relation commerciale avec NOMBA DIGITAL.</p>
+        <p>Lorsque vous utilisez notre formulaire de contact ou nos liens directs WhatsApp et Gmail, vous nous transmettez vos coordonnées (nom, e-mail, numéro de téléphone WhatsApp, description de projet). Ces données sont exclusivement utilisées pour la relation commerciale avec NOMBA DIGITAL.</p>
 
         <h3 style="font-size:1.15rem; margin-top:20px; color:var(--text-heading);">2. Zéro Revente de Données</h3>
         <p>Vos informations ne sont jamais revendues, louées ni transmises à des tiers sans votre consentement express.</p>
@@ -4443,7 +4109,7 @@ const contactForm = document.getElementById("contactForm");
       conditions: `
         <h2 style="font-size:1.6rem; margin-bottom:14px; color:var(--text-heading);">Conditions Générales de Service</h2>
         <h3 style="font-size:1.15rem; margin-top:20px; color:var(--text-heading);">1. Processus de Commande & Devis</h3>
-        <p>Tout projet confié à NOMBA DIGITAL fait l'objet d'un cadrage technique et d'une validation conjointe du cahier des charges. Les estimations fournies sur le simulateur sont indicatives et sont confirmées après échange direct.</p>
+        <p>Tout projet confié à NOMBA DIGITAL fait l'objet d'un cadrage technique et d'une validation conjointe du cahier des charges. Les tarifs affichés dans nos packs sont indicatifs (à partir de) et sont confirmés sur devis après échange direct.</p>
 
         <h3 style="font-size:1.15rem; margin-top:20px; color:var(--text-heading);">2. Délais & Modalités de Livraison</h3>
         <p>Les délais courent à compter de la réception de l'ensemble des éléments indispensables (textes, logos, images produits) fournis par le client.</p>
@@ -4475,11 +4141,23 @@ const contactForm = document.getElementById("contactForm");
         closeModal();
       }
     });
+
+    // Back to top button
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    if (scrollTopBtn) {
+      window.addEventListener("scroll", () => {
+        scrollTopBtn.classList.toggle("visible", window.scrollY > 350);
+      }, { passive: true });
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
   </script>
 
   <!-- Cookie Consent Banner -->
   <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Consentement aux cookies">
-    <h4>🍪 Respect de votre vie privée</h4>
+    <h4>Respect de votre vie privée</h4>
     <p>Nous utilisons des cookies strictement nécessaires au bon fonctionnement de la plateforme et à l'analyse anonyme des visites pour améliorer votre expérience. Aucun cookie publicitaire n'est déposé.</p>
     <div class="cookie-banner-actions">
       <button class="btn-cookie-accept" id="btnAcceptCookies">Accepter</button>
